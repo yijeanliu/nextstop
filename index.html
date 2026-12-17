@@ -219,6 +219,133 @@ dialog{border:0;border-radius:25px;background:#fffdf8}
   .card{border-radius:19px;padding:17px}
 }
 </style>
+<style>
+/* Simple mode — keep the trip in focus and move secondary tools out of the way */
+body{background:#f7f5f0}
+.shell{display:block;min-height:100vh}
+.shell>aside{display:none!important}
+.mobile-only{display:flex}
+main{max-width:820px;padding:24px 22px 120px;margin:0 auto}
+.brand.mobile-only{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin:0 2px 20px;
+  font-size:27px;
+  letter-spacing:-1.5px;
+}
+.brand.mobile-only .btn{font-family:Manrope,'Noto Sans TC',sans-serif;font-size:12px;letter-spacing:0}
+.main-top{margin-bottom:18px}
+.main-top h1{font-size:34px}
+.intro{display:none}
+main:has(.trip-hero) .main-top{justify-content:flex-end;margin-bottom:15px}
+main:has(.trip-hero) .main-top>div:first-child{display:none}
+.top-actions{gap:7px}
+.top-actions .btn{min-height:38px;padding:8px 13px;box-shadow:none}
+.trip-hero{
+  display:block;
+  min-height:0;
+  margin:0 0 28px;
+  overflow:visible;
+  color:var(--ink);
+  background:transparent;
+  border-radius:0;
+  box-shadow:none;
+}
+.hero-copy{display:grid;padding:0 2px;gap:8px}
+.hero-copy .label{display:none}
+.hero-copy h2{font-size:32px;line-height:1.25;color:var(--ink)}
+.hero-copy .hero-date{font-size:12px;color:var(--muted);font-weight:600}
+.hero-photo{display:none}
+.hero-chip{background:#eee8de;color:#555b55;padding:5px 9px}
+.split{display:block}
+.split>section.panel{
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+}
+.summary{display:none!important}
+.panel-head{margin-bottom:16px}
+.panel-head>h2{font-size:18px;font-family:Manrope,'Noto Sans TC',sans-serif}
+.mode-switch{padding:3px}
+.mode-switch button{padding:6px 11px;font-size:12px}
+.datebar{margin:0 -2px 17px;padding-bottom:9px;gap:7px}
+.daybtn{min-width:65px;padding:9px 7px;border-radius:13px;background:#ece8e0}
+.daybtn strong{font-size:18px}
+.daybtn span{font-size:10px}
+.daybtn.active{background:var(--ink);box-shadow:none}
+.date-title{margin-bottom:13px}
+.date-title h2{font-size:20px;font-family:Manrope,'Noto Sans TC',sans-serif;font-weight:800}
+.timeline-row{grid-template-columns:52px 1fr}
+.time{padding-top:17px;font-size:12px;color:var(--muted);font-family:Manrope,'Noto Sans TC',sans-serif}
+.timeline-body{padding-left:12px;border-left:1px solid #ddd7cd}
+.timeline-body:before{top:19px;width:8px;height:8px;left:-5px;box-shadow:0 0 0 3px #f7f5f0}
+.stop{
+  padding:15px;
+  gap:9px;
+  border:1px solid #e5dfd5;
+  border-radius:16px;
+  background:#fffefa;
+  box-shadow:none;
+}
+.stop:hover{transform:none;box-shadow:0 8px 22px rgba(62,55,44,.06)}
+.stop-title{font-size:18px;font-family:Manrope,'Noto Sans TC',sans-serif;font-weight:800}
+.stop-note{font-size:12px;line-height:1.55}
+.move{display:none!important}
+.stop-actions button{display:none}
+.stop-actions button[data-action="editStop"]{display:inline-flex}
+.stop-actions .btn{min-height:31px;padding:5px 11px}
+.stop-actions a.btn{background:var(--ink);border-color:var(--ink);color:white}
+.transport{margin:7px 0 10px;padding-top:7px;font-size:11px}
+.note{font-size:12px}
+#mobile-nav{
+  display:flex!important;
+  position:fixed;
+  z-index:40;
+  left:50%;
+  right:auto;
+  bottom:14px;
+  transform:translateX(-50%);
+  width:min(540px,calc(100% - 28px));
+  justify-content:space-around;
+  border:1px solid rgba(68,64,56,.1);
+  border-radius:18px;
+  padding:7px 6px max(7px,env(safe-area-inset-bottom));
+  background:rgba(255,254,250,.96);
+  box-shadow:0 13px 35px rgba(50,46,39,.16);
+  backdrop-filter:blur(18px);
+}
+#mobile-nav button{
+  display:grid;
+  place-items:center;
+  gap:2px;
+  min-width:52px;
+  padding:5px 8px;
+  border:0;
+  border-radius:12px;
+  background:transparent;
+  color:#777b75;
+  font-size:10px;
+}
+#mobile-nav button .navicon{font-size:17px}
+#mobile-nav button.active{color:var(--orange);background:#f5e8df;font-weight:800}
+#toast{bottom:88px}
+@media(max-width:510px){
+  main{padding:17px 14px 112px}
+  .brand.mobile-only{margin-bottom:15px;font-size:25px}
+  .main-top{margin-bottom:14px}
+  .main-top h1{font-size:29px}
+  .top-actions{display:flex;width:100%}
+  .top-actions .btn{flex:1}
+  .hero-copy h2{font-size:28px}
+  .trip-hero{margin-bottom:22px}
+  .panel-head{align-items:center}
+  .timeline-row{grid-template-columns:45px 1fr}
+  .stop{padding:13px}
+}
+</style>
 </head>
 <body>
 <div class="shell">
