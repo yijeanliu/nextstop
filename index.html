@@ -556,6 +556,42 @@ dialog{border:2px solid var(--ink);border-radius:24px;background:#fffdf7;box-sha
 }
 </style>
 
+
+<style>
+/* Photo-free itinerary cards — no manual image sourcing required */
+.stop{grid-template-columns:minmax(0,1fr)}
+.stop-photo{display:none!important}
+.stop-content{
+  position:relative;
+  padding:19px 21px 16px;
+  background:
+    radial-gradient(circle at 96% 12%,rgba(223,130,111,.13) 0 34px,transparent 35px),
+    #fffdf7;
+}
+.stop-content:after{
+  content:"";
+  position:absolute;
+  right:18px;
+  top:18px;
+  width:26px;
+  height:26px;
+  border:1.4px solid var(--ink);
+  border-radius:9px 7px 10px 8px;
+  background:#e5efdf;
+  box-shadow:2px 2px 0 rgba(52,59,55,.13);
+  opacity:.72;
+  pointer-events:none;
+}
+.stop:has(.tag.orange) .stop-content:after{background:#f4d9c5;transform:rotate(4deg)}
+.stop:has(.tag.green) .stop-content:after{background:#dcebd8}
+.stop-title{padding-right:45px}
+.field:has(#f-stop-photo){display:none!important}
+@media(max-width:800px){
+  .stop{display:block}
+  .stop-content{padding:17px 17px 15px}
+}
+</style>
+
 </head>
 <body>
 <div class="shell">
