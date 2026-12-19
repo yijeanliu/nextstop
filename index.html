@@ -503,7 +503,7 @@ function safeName(s){return String(s).replace(/[^\p{L}\p{N} ._-]/gu,'').trim()||
 })();
 
 /* ---------- Cloud sync (Supabase) ---------- */
-const CLOUD_DEFAULT={url:'',key:''}; // 也可直接填在這裡，免去在介面貼上
+const CLOUD_DEFAULT={url:'https://cfnushaparbdlopjmhoe.supabase.co',key:'sb_publishable_7hVZYX9Zm_vIMhmIZYhlSg_9LKDNSnZ'}; // 也可直接填在這裡，免去在介面貼上
 const SB_CDN='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';
 const CLOUD_SQL=`-- NextStop: private, per-account cloud synchronization
 create table if not exists public.nextstop_trips (
